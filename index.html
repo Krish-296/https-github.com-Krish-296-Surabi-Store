@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surabi Store — Farm-Fresh Groceries & Everyday Staples</title>
+  <meta name="description" content="Surabi Store: Express 25-minute delivery of farm-fresh vegetables, organic staples, Ponni rice, cold-pressed oils, and daily essentials." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & Noto Sans Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans Tamil"', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', '"Noto Sans Tamil"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF9F6',
+            forest: {
+              DEFAULT: '#1B4332',
+              50: '#F0F7F4',
+              100: '#D8EBE3',
+              200: '#B3D7C8',
+              600: '#2D6A4F',
+              700: '#1B4332',
+              800: '#133124',
+              900: '#0B1F16',
+            },
+            amberwarm: {
+              DEFAULT: '#D97706',
+              light: '#FEF3C7',
+              dark: '#B45309',
+            }
+          },
+          boxShadow: {
+            'soft': '0 4px 24px -4px rgba(27, 67, 50, 0.06)',
+            'card': '0 2px 12px -2px rgba(0, 0, 0, 0.04), 0 0 1px 1px rgba(0, 0, 0, 0.03)',
+            'float': '0 14px 34px -6px rgba(27, 67, 50, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.88); opacity: 0.6; }
+      70% { transform: scale(1.06); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .glass-nav {
+      background: rgba(250, 249, 246, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .dark .glass-nav {
+      background: rgba(17, 24, 21, 0.88);
+    }
+  </style>
+</head>
+<body class="bg-[#FAF9F6] text-stone-900 dark:bg-[#0F1714] dark:text-stone-100 antialiased selection:bg-forest-700 selection:text-white transition-colors duration-300 pb-24 md:pb-0">
+
+  <!-- 1. TOP ANNOUNCEMENT & DELIVERY PROMISE BAR -->
+  <div class="bg-forest-700 dark:bg-forest-900 text-white text-xs py-2 px-4 text-center font-medium tracking-wide">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+      <span class="inline-flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span data-i18n="topExpress">Express 25-Min Delivery Open Now</span>
+      </span>
+      <span class="hidden sm:inline text-white/40">|</span>
+      <span data-i18n-html="topFreeDelivery">Free Delivery on orders above <strong class="text-amber-300">₹499</strong></span>
+      <span class="hidden md:inline text-white/40">|</span>
+      <span class="hidden md:inline" data-i18n-html="topPromo">Use code <strong class="bg-white/15 px-1.5 py-0.5 rounded text-amber-200 font-mono">SURABI10</strong> for 10% OFF</span>
+    </div>
+  </div>
+
+  <!-- 2. STICKY GLASSMORPHIC NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-stone-200/70 dark:border-stone-800/80 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20 gap-2 sm:gap-4 md:gap-6">
+
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-2.5 shrink-0 group focus:outline-none">
+          <div class="w-10 h-10 md:w-11 md:h-11 rounded-2xl bg-forest-700 dark:bg-forest-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M14 4C10.5 4 8 6.8 8 10C8 10.6 8.1 11.1 8.2 11.5H19.8C19.9 11.1 20 10.6 20 10C20 6.8 17.5 4 14 4Z" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
+              <path d="M14 10C14 7.2 16.2 5 19 5C19 7.8 16.8 10 14 10Z" fill="#34D399"/>
+              <path d="M5 12H23L21.1 21.6C20.8 23 19.6 24 18.2 24H9.8C8.4 24 7.2 23 6.9 21.6L5 12Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M10.5 16V19.5M14 16V19.5M17.5 16V19.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span data-i18n="brandName" class="font-display font-extrabold text-base sm:text-lg md:text-xl tracking-tight text-forest-800 dark:text-white block leading-none">
+              Surabi Store
+            </span>
+            <span data-i18n="brandTagline" class="text-[11px] font-medium text-stone-500 dark:text-stone-400 tracking-tight">
+              Fresh &amp; Organic Market
+            </span>
+          </div>
+        </a>
+
+        <!-- Delivery ETA Pill -->
+        <div class="hidden xl:flex items-center gap-2.5 bg-forest-50 dark:bg-forest-900/50 border border-forest-200/70 dark:border-forest-800 px-3.5 py-2 rounded-2xl shrink-0">
+          <div class="w-8 h-8 rounded-xl bg-forest-700/10 dark:bg-emerald-500/15 text-forest-700 dark:text-emerald-400 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div data-i18n="etaTitle" class="text-xs font-bold text-forest-800 dark:text-emerald-300">25 mins delivery</div>
+            <div data-i18n="etaSub" class="text-[11px] text-stone-500 dark:text-stone-400 truncate max-w-[140px]">Tamil Nadu Express</div>
+          </div>
+        </div>
+
+        <!-- Instant Real-Time Search Bar (Desktop) -->
+        <div class="hidden md:flex flex-1 max-w-xl relative">
+          <div class="relative w-full">
+            <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/>
+            </svg>
+            <input
+              id="desktopSearchInput"
+              type="search"
+              placeholder="Search Ponni rice, onions, cold-pressed oil, idli batter..."
+              aria-label="Search groceries"
+              class="w-full pl-10 pr-10 py-2.5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-sm placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-forest-700/30 dark:focus:ring-emerald-500/30 focus:border-forest-700 transition-all"
+            />
+            <button
+              id="clearDesktopSearch"
+              type="button"
+              aria-label="Clear search"
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 p-1"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Controls: Language Switcher (EN / தமிழ்), Dark Mode & Basket -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <!-- Bilingual Switcher -->
+          <div
+            role="group"
+            aria-label="Language selection"
+            class="inline-flex items-center p-1 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 shadow-2xs"
+          >
+            <button
+              id="langBtnEn"
+              type="button"
+              onclick="setLanguage('en')"
+              class="px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-forest-700 text-white"
+            >
+              EN
+            </button>
+            <button
+              id="langBtnTa"
+              type="button"
+              onclick="setLanguage('ta')"
+              class="px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all text-stone-600 dark:text-stone-300 hover:text-forest-700"
+            >
+              தமிழ்
+            </button>
+          </div>
+
+          <!-- Dark Mode Toggle -->
+          <button
+            id="themeToggleBtn"
+            type="button"
+            aria-label="Toggle dark mode"
+            title="Switch Light / Dark Mode"
+            class="p-2.5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-amber-300 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors focus:outline-none focus:ring-2 focus:ring-forest-700/30"
+          >
+            <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+            </svg>
+          </button>
+
+          <!-- Cart Trigger Button -->
+          <button
+            id="openCartBtn"
+            type="button"
+            aria-label="Open shopping basket"
+            class="relative inline-flex items-center gap-2 bg-forest-700 hover:bg-forest-800 dark:bg-forest-600 dark:hover:bg-forest-700 text-white font-semibold text-sm px-3.5 sm:px-4 py-2.5 rounded-2xl shadow-soft transition-all active:scale-[0.98]"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+            <span data-i18n="basketLabel" class="hidden sm:inline">Basket</span>
+            <span
+              id="headerCartBadge"
+              class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-amber-400 text-stone-950 text-xs font-extrabold"
+            >0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search Bar Row -->
+      <div class="pb-3 md:hidden">
+        <div class="relative w-full">
+          <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            id="mobileSearchInput"
+            type="search"
+            placeholder="Search fresh vegetables, rice, milk, oils..."
+            aria-label="Search groceries on mobile"
+            class="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-sm placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-forest-700/30"
+          />
+          <button
+            id="clearMobileSearch"
+            type="button"
+            aria-label="Clear mobile search"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 p-1"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. EDITORIAL BENTO-STYLE HERO SECTION -->
+  <section id="heroSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-5">
+
+      <!-- Primary Left Bento Card -->
+      <div class="lg:col-span-7 relative overflow-hidden rounded-3xl bg-forest-700 dark:bg-forest-900 text-white p-6 sm:p-8 md:p-10 flex flex-col justify-between shadow-soft">
+        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-emerald-500/15 blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-10 -bottom-16 w-56 h-56 rounded-full bg-amber-400/15 blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-amber-200 text-xs font-semibold mb-4">
+            <span data-i18n="heroBadge">🌿 Harvested at Dawn • Delivered in 25 Mins</span>
+          </div>
+          <h1 data-i18n="heroTitle" class="font-display font-extrabold text-2xl sm:text-4xl lg:text-[40px] leading-[1.15] tracking-tight mb-3">
+            Honest Farm Produce &amp; South Indian Pantry Staples.
+          </h1>
+          <p data-i18n="heroDesc" class="text-forest-100/90 text-sm sm:text-base max-w-xl leading-relaxed mb-6">
+            Handpicked Nilgiri vegetables, aged Thanjavur Ponni rice, wood-pressed Gingelly oil, and stone-ground idli batter—brought straight from trusted local farms to your kitchen.
+          </p>
+        </div>
+
+        <div class="relative z-10 flex flex-wrap items-center gap-3">
+          <a
+            href="#catalogSection"
+            onclick="selectCategoryFilter('All')"
+            class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-sm px-5 py-3 rounded-2xl shadow-sm transition-all active:scale-95"
+          >
+            <span data-i18n="heroPrimaryBtn">Shop Fresh Essentials</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+          <a
+            href="#catalogSection"
+            onclick="selectDietaryFilter('Best Seller')"
+            data-i18n="heroSecondaryBtn"
+            class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white font-semibold text-sm px-5 py-3 rounded-2xl backdrop-blur-sm transition-all"
+          >
+            Weekly Combo Deals
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Stacked Bento Cards -->
+      <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+
+        <!-- Bento Card 2: Free Delivery Live Threshold Tracker -->
+        <div class="rounded-3xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-card flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span data-i18n="bentoPerkTag" class="text-[11px] font-bold uppercase tracking-wider text-amberwarm dark:text-amber-400">Smart Basket Perk</span>
+              <h2 id="heroFreeDeliveryTitle" class="font-display font-bold text-base sm:text-lg text-stone-900 dark:text-white mt-0.5">
+                Add ₹499 for FREE Express Delivery
+              </h2>
+            </div>
+            <div class="w-10 h-10 rounded-2xl bg-amberwarm-light dark:bg-amber-500/15 text-amberwarm dark:text-amber-400 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+            </div>
+          </div>
+          <div class="mt-4">
+            <div class="w-full h-2.5 bg-stone-100 dark:bg-stone-800 rounded-full overflow-hidden">
+              <div id="heroDeliveryProgressBar" class="h-full bg-forest-700 dark:bg-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="flex items-center justify-between text-xs text-stone-500 dark:text-stone-400 mt-2">
+              <span id="heroDeliverySubtext">₹0 in basket</span>
+              <span id="heroGoalText" class="font-semibold text-forest-700 dark:text-emerald-400">Goal: ₹499</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento Card 3: Featured Morning Harvest Promo -->
+        <div class="rounded-3xl bg-[#F3EFE6] dark:bg-stone-900/90 border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 flex items-center justify-between gap-4 relative overflow-hidden">
+          <div class="relative z-10">
+            <span data-i18n="bentoOilTag" class="inline-block px-2.5 py-0.5 rounded-lg bg-forest-700/10 dark:bg-emerald-500/15 text-forest-700 dark:text-emerald-300 text-xs font-bold mb-1.5">
+              100% Wood-Pressed
+            </span>
+            <h3 data-i18n="bentoOilTitle" class="font-display font-bold text-base sm:text-lg text-stone-900 dark:text-white leading-snug">
+              Cold-Pressed Oils &amp; Pure Spices
+            </h3>
+            <p data-i18n="bentoOilDesc" class="text-xs text-stone-600 dark:text-stone-400 mt-1 mb-3">
+              Zero preservatives. Traditional Chekku extracted.
+            </p>
+            <button
+              type="button"
+              onclick="selectCategoryFilter('Oils & Spices'); document.getElementById('catalogSection').scrollIntoView({behavior:'smooth'});"
+              data-i18n="bentoOilCta"
+              class="text-xs font-bold text-forest-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1"
+            >
+              Explore Pantry &rarr;
+            </button>
+          </div>
+          <img
+            src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=320&q=80"
+            alt="Indian spices and cold-pressed oils"
+            onerror="handleImageFallback(this, 'Spices & Oils', '#1B4332')"
+            class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover shrink-0 shadow-sm border border-white/60 dark:border-stone-700"
+          />
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. "BUY AGAIN / QUICK ESSENTIALS" 1-TAP REORDER STRIP -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div class="flex items-center justify-between mb-3">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-amberwarm"></span>
+        <h2 data-i18n="quickEssentialsTitle" class="font-display font-bold text-base sm:text-lg text-stone-900 dark:text-white">
+          Morning Essentials • 1-Tap Quick Add
+        </h2>
+      </div>
+      <span data-i18n="quickEssentialsSub" class="text-xs text-stone-500 dark:text-stone-400 hidden sm:inline">Daily household staples</span>
+    </div>
+
+    <div id="quickEssentialsStrip" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+  </section>
+
+  <!-- 5. STICKY CATEGORY & DIETARY FILTER BAR + PRODUCT CATALOG GRID -->
+  <main id="catalogSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-16">
+
+    <!-- Sticky Filter Ribbon -->
+    <div class="sticky top-16 md:top-20 z-30 bg-[#FAF9F6]/95 dark:bg-[#0F1714]/95 backdrop-blur-md py-3 -mx-4 px-4 sm:mx-0 sm:px-0 border-b border-stone-200/60 dark:border-stone-800/70 mb-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div id="categoryPillsContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0" role="tablist" aria-label="Grocery Categories"></div>
+        <div id="dietaryPillsContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+      </div>
+    </div>
+
+    <!-- Active Filter Status & Result Count -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+      <div>
+        <h2 id="catalogHeading" class="font-display font-extrabold text-xl sm:text-2xl text-stone-900 dark:text-white">
+          All Fresh Groceries
+        </h2>
+        <p id="catalogSubheading" data-i18n="catalogSub" class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-0.5">
+          Showing farm-fresh items available for instant 25-min dispatch
+        </p>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="productCountBadge" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-stone-200/70 dark:bg-stone-800 text-stone-700 dark:text-stone-300">
+          0 items
+        </span>
+        <button
+          id="resetFiltersBtn"
+          type="button"
+          onclick="resetAllFilters()"
+          data-i18n="resetFilters"
+          class="hidden text-xs font-semibold text-amberwarm dark:text-amber-400 hover:underline px-2 py-1"
+        >
+          Reset filters
+        </button>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5"></div>
+
+    <!-- Empty Search State -->
+    <div id="emptyStateBox" class="hidden text-center py-16 px-4 rounded-3xl bg-white dark:bg-stone-900 border border-stone-200/70 dark:border-stone-800 my-4">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-forest-50 dark:bg-forest-900/50 text-forest-700 dark:text-emerald-400 flex items-center justify-center mb-3">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/>
+        </svg>
+      </div>
+      <h3 data-i18n="emptySearchTitle" class="font-display font-bold text-lg text-stone-900 dark:text-white">No matching groceries found</h3>
+      <p data-i18n="emptySearchDesc" class="text-sm text-stone-500 dark:text-stone-400 max-w-md mx-auto mt-1 mb-5">
+        Try clearing your search term or switching back to all categories to browse our full neighborhood store.
+      </p>
+      <button
+        type="button"
+        onclick="resetAllFilters()"
+        data-i18n="showAllBtn"
+        class="bg-forest-700 hover:bg-forest-800 text-white font-semibold text-sm px-5 py-2.5 rounded-2xl transition-colors"
+      >
+        Show All Groceries
+      </button>
+    </div>
+  </main>
+
+  <!-- 6. CLEAN NEIGHBORHOOD STORE FOOTER -->
+  <footer class="bg-white dark:bg-stone-950 border-t border-stone-200/80 dark:border-stone-800/80 text-stone-600 dark:text-stone-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+
+        <!-- Brand & Promise -->
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="w-9 h-9 rounded-xl bg-forest-700 text-white flex items-center justify-center font-display font-extrabold">
+              S
+            </div>
+            <span data-i18n="brandName" class="font-display font-extrabold text-lg text-stone-900 dark:text-white">Surabi Store</span>
+          </div>
+          <p data-i18n="footerDesc" class="text-sm leading-relaxed max-w-md mb-4">
+            Your trusted neighborhood modern grocery market in Tamil Nadu. We partner directly with local farmers and traditional millers to bring fresh produce, aged rice, and pure cold-pressed oils to your doorstep in 25 minutes.
+          </p>
+          <div class="inline-flex items-center gap-2 text-xs font-semibold text-forest-700 dark:text-emerald-400 bg-forest-50 dark:bg-forest-900/40 px-3 py-1.5 rounded-xl">
+            <span data-i18n="footerHours">🕒 Open Daily: 6:00 AM – 10:30 PM</span>
+          </div>
+        </div>
+
+        <!-- Quick Categories -->
+        <div>
+          <h4 data-i18n="footerAislesTitle" class="font-display font-bold text-sm text-stone-900 dark:text-white uppercase tracking-wider mb-3">Shop Aisles</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button type="button" onclick="selectCategoryFilter('Fresh Produce'); document.getElementById('catalogSection').scrollIntoView({behavior:'smooth'})" data-i18n="footerCat1" class="hover:text-forest-700 dark:hover:text-emerald-400">Fresh Produce</button></li>
+            <li><button type="button" onclick="selectCategoryFilter('Staples & Grains'); document.getElementById('catalogSection').scrollIntoView({behavior:'smooth'})" data-i18n="footerCat2" class="hover:text-forest-700 dark:hover:text-emerald-400">Ponni Rice &amp; Dals</button></li>
+            <li><button type="button" onclick="selectCategoryFilter('Dairy & Bakery'); document.getElementById('catalogSection').scrollIntoView({behavior:'smooth'})" data-i18n="footerCat3" class="hover:text-forest-700 dark:hover:text-emerald-400">Dairy &amp; Fresh Batter</button></li>
+            <li><button type="button" onclick="selectCategoryFilter('Oils & Spices'); document.getElementById('catalogSection').scrollIntoView({behavior:'smooth'})" data-i18n="footerCat4" class="hover:text-forest-700 dark:hover:text-emerald-400">Cold-Pressed Oils &amp; Spices</button></li>
+          </ul>
+        </div>
+
+        <!-- Store Support -->
+        <div>
+          <h4 data-i18n="footerCareTitle" class="font-display font-bold text-sm text-stone-900 dark:text-white uppercase tracking-wider mb-3">Neighborhood Care</h4>
+          <ul class="space-y-2 text-sm">
+            <li data-i18n="footerCare1">100% Freshness Replacement Guarantee</li>
+            <li data-i18n="footerCare2">FSSAI Certified Hygienic Packing</li>
+            <li>Support: +91 87601 78590</li>
+            <li>hello@surabistore.in</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-stone-200/70 dark:border-stone-800 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs gap-2">
+        <p data-i18n="footerCopy">&copy; 2026 Surabi Store. Crafted for fresh everyday living.</p>
+        <p data-i18n="footerEco" class="text-stone-400">Zero-plastic eco-crate delivery available at checkout.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 7. MOBILE FLOATING BOTTOM QUICK-CART DOCK -->
+  <div id="mobileFloatingCart" class="fixed bottom-3 left-3 right-3 z-40 md:hidden hidden">
+    <button
+      type="button"
+      onclick="openCartDrawer()"
+      class="w-full bg-forest-700 hover:bg-forest-800 text-white rounded-2xl px-4 py-3.5 shadow-float flex items-center justify-between transition-transform active:scale-[0.99]"
+    >
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center font-extrabold text-sm">
+          <span id="mobileFloatCount">0</span>
+        </div>
+        <div class="text-left">
+          <div data-i18n="mobileViewBasket" class="text-xs text-forest-100 font-medium">View Your Basket</div>
+          <div id="mobileFloatTotal" class="font-display font-extrabold text-base leading-tight">₹0</div>
+        </div>
+      </div>
+      <div class="inline-flex items-center gap-1.5 font-bold text-sm bg-amber-400 text-stone-950 px-3.5 py-2 rounded-xl">
+        <span data-i18n="checkoutWord">Checkout</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+        </svg>
+      </div>
+    </button>
+  </div>
+
+  <!-- 8. SLIDE-OVER CART & STREAMLINED SINGLE-PAGE CHECKOUT DRAWER -->
+  <div id="cartDrawerBackdrop" class="fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs hidden transition-opacity" onclick="closeCartDrawer()"></div>
+
+  <aside
+    id="cartDrawer"
+    aria-label="Shopping Basket and Checkout"
+    class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-[#FAF9F6] dark:bg-stone-950 border-l border-stone-200 dark:border-stone-800 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col"
+  >
+    <!-- Drawer Header -->
+    <div class="px-5 py-4 bg-white dark:bg-stone-900 border-b border-stone-200/80 dark:border-stone-800 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2.5">
+        <button
+          id="backToCartBtn"
+          type="button"
+          onclick="switchDrawerStep('cart')"
+          class="hidden p-1.5 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-600 dark:text-stone-300"
+          aria-label="Back to cart"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <div>
+          <h2 id="drawerTitle" class="font-display font-extrabold text-lg text-stone-900 dark:text-white leading-tight">
+            Your Surabi Basket
+          </h2>
+          <p id="drawerSubtitle" data-i18n="drawerEta" class="text-xs text-forest-700 dark:text-emerald-400 font-medium">
+            ⚡ Express delivery in 25 mins
+          </p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="closeCartDrawer()"
+        aria-label="Close basket"
+        class="p-2 rounded-xl bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-700 transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Dynamic Free Delivery Progress Bar Inside Drawer -->
+    <div id="drawerDeliveryBanner" class="px-5 py-3 bg-forest-50 dark:bg-forest-900/40 border-b border-forest-100 dark:border-forest-800/70 shrink-0">
+      <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+        <span id="drawerDeliveryMessage" class="text-forest-800 dark:text-emerald-300">
+          Add ₹499 more for FREE delivery
+        </span>
+        <span id="drawerDeliveryPercent" class="text-forest-700 dark:text-emerald-400">0%</span>
+      </div>
+      <div class="w-full h-2 bg-forest-200/60 dark:bg-stone-800 rounded-full overflow-hidden">
+        <div id="drawerDeliveryProgress" class="h-full bg-forest-700 dark:bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- STEP 1: CART ITEMS & SUBSTITUTION / PROMO VIEW -->
+    <div id="drawerCartView" class="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+      <div id="emptyCartState" class="text-center py-14">
+        <div class="w-16 h-16 mx-auto rounded-3xl bg-forest-50 dark:bg-stone-900 text-forest-700 dark:text-emerald-400 flex items-center justify-center mb-4">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+        </div>
+        <h3 data-i18n="emptyCartTitle" class="font-display font-bold text-lg text-stone-900 dark:text-white">Your basket is empty</h3>
+        <p data-i18n="emptyCartDesc" class="text-xs text-stone-500 dark:text-stone-400 max-w-xs mx-auto mt-1 mb-5">
+          Add fresh vegetables, Ponni rice, or morning milk to get started with 25-minute doorstep delivery.
+        </p>
+        <button
+          type="button"
+          onclick="closeCartDrawer()"
+          data-i18n="browseAislesBtn"
+          class="bg-forest-700 hover:bg-forest-800 text-white font-semibold text-sm px-5 py-2.5 rounded-2xl transition-colors"
+        >
+          Browse Fresh Aisles
+        </button>
+      </div>
+
+      <div id="cartItemsList" class="space-y-3"></div>
+
+      <!-- Order Options -->
+      <div id="cartExtrasSection" class="hidden space-y-3 pt-2">
+        <div class="p-3.5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800">
+          <label for="substitutionSelect" data-i18n="subLabel" class="block text-xs font-bold text-stone-700 dark:text-stone-200 mb-1.5">
+            If an item is out of stock:
+          </label>
+          <select
+            id="substitutionSelect"
+            class="w-full text-xs font-medium bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-xl px-3 py-2 text-stone-800 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-forest-700/30"
+          >
+            <option value="Call me before substituting" data-i18n="subOpt1">📞 Call me before substituting</option>
+            <option value="Pick closest organic/brand match" data-i18n="subOpt2">🌿 Pick closest fresh/brand match</option>
+            <option value="Do not substitute (Refund item)" data-i18n="subOpt3">🚫 Do not substitute (Skip item)</option>
+          </select>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800">
+          <label for="promoInput" data-i18n-html="promoLabel" class="block text-xs font-bold text-stone-700 dark:text-stone-200 mb-1.5">
+            Promo Code (Try <span class="text-forest-700 dark:text-emerald-400 font-mono">SURABI10</span>)
+          </label>
+          <div class="flex gap-2">
+            <input
+              id="promoInput"
+              type="text"
+              placeholder="Enter coupon code"
+              class="flex-1 text-xs uppercase font-mono bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-forest-700/30"
+            />
+            <button
+              type="button"
+              onclick="applyPromoCode()"
+              data-i18n="applyBtn"
+              class="px-4 py-2 rounded-xl bg-stone-900 dark:bg-emerald-600 text-white text-xs font-bold hover:opacity-90 transition-opacity"
+            >
+              Apply
+            </button>
+          </div>
+          <p id="promoFeedback" class="text-[11px] mt-1.5 hidden"></p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 space-y-2 text-xs">
+          <div class="flex justify-between text-stone-600 dark:text-stone-400">
+            <span data-i18n="billSubLabel">Item Subtotal</span>
+            <span id="billSubtotal" class="font-semibold text-stone-900 dark:text-stone-100">₹0</span>
+          </div>
+          <div id="billDiscountRow" class="hidden flex justify-between text-emerald-600 dark:text-emerald-400 font-medium">
+            <span data-i18n="billDiscLabel">Promo Discount (10%)</span>
+            <span id="billDiscount">-₹0</span>
+          </div>
+          <div class="flex justify-between text-stone-600 dark:text-stone-400">
+            <span data-i18n="billDelLabel">Express Delivery Fee</span>
+            <span id="billDelivery" class="font-semibold text-stone-900 dark:text-stone-100">₹29</span>
+          </div>
+          <div class="border-t border-stone-200/70 dark:border-stone-800 pt-2 flex justify-between text-sm font-extrabold text-stone-900 dark:text-white">
+            <span data-i18n="billTotalLabel">Grand Total</span>
+            <span id="billGrandTotal">₹0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: STREAMLINED SINGLE-PAGE CHECKOUT FORM -->
+    <div id="drawerCheckoutView" class="hidden flex-1 overflow-y-auto px-5 py-4 space-y-4">
+      <form id="checkoutForm" onsubmit="submitOrder(event)" class="space-y-4">
+        <div class="p-4 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 space-y-3">
+          <h3 data-i18n="deliveryDetailsTitle" class="font-display font-bold text-sm text-stone-900 dark:text-white">Delivery Details</h3>
+
+          <div>
+            <label for="custName" data-i18n="custNameLabel" class="block text-xs font-semibold text-stone-600 dark:text-stone-300 mb-1">Full Name *</label>
+            <input
+              id="custName"
+              type="text"
+              required
+              placeholder="e.g., Meenakshi Sundaram"
+              class="w-full text-sm bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-forest-700/30"
+            />
+          </div>
+
+          <div>
+            <label for="custPhone" data-i18n="custPhoneLabel" class="block text-xs font-semibold text-stone-600 dark:text-stone-300 mb-1">Mobile Number *</label>
+            <input
+              id="custPhone"
+              type="tel"
+              required
+              pattern="[0-9+\s-]{10,15}"
+              placeholder="e.g., +91 98765 43210"
+              class="w-full text-sm bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-forest-700/30"
+            />
+          </div>
+
+          <div>
+            <label for="custAddress" data-i18n="custAddrLabel" class="block text-xs font-semibold text-stone-600 dark:text-stone-300 mb-1">Delivery Address *</label>
+            <textarea
+              id="custAddress"
+              rows="2"
+              required
+              placeholder="Door No, Street, Landmark, Neighborhood..."
+              class="w-full text-sm bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-forest-700/30"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Payment Method Selector -->
+        <div class="p-4 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 space-y-2.5">
+          <h3 data-i18n="paymentTitle" class="font-display font-bold text-sm text-stone-900 dark:text-white">Payment Method</h3>
+
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-stone-200 dark:border-stone-700 cursor-pointer hover:bg-forest-50/50 dark:hover:bg-stone-800/70">
+            <input type="radio" name="paymentMethod" value="UPI (GPay / PhonePe / Paytm)" checked class="accent-forest-700 w-4 h-4" />
+            <div class="text-xs">
+              <div data-i18n="payUpiTitle" class="font-bold text-stone-900 dark:text-white">Instant UPI (GPay / PhonePe)</div>
+              <div data-i18n="payUpiSub" class="text-stone-500 dark:text-stone-400">Zero convenience fee • Instant verification</div>
+            </div>
+          </label>
+
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-stone-200 dark:border-stone-700 cursor-pointer hover:bg-forest-50/50 dark:hover:bg-stone-800/70">
+            <input type="radio" name="paymentMethod" value="Cash / UPI on Delivery" class="accent-forest-700 w-4 h-4" />
+            <div class="text-xs">
+              <div data-i18n="payCodTitle" class="font-bold text-stone-900 dark:text-white">Cash or QR on Delivery</div>
+              <div data-i18n="payCodSub" class="text-stone-500 dark:text-stone-400">Pay comfortably at your doorstep</div>
+            </div>
+          </label>
+
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-stone-200 dark:border-stone-700 cursor-pointer hover:bg-forest-50/50 dark:hover:bg-stone-800/70">
+            <input type="radio" name="paymentMethod" value="Credit / Debit Card" class="accent-forest-700 w-4 h-4" />
+            <div class="text-xs">
+              <div data-i18n="payCardTitle" class="font-bold text-stone-900 dark:text-white">Credit / Debit Card</div>
+              <div data-i18n="payCardSub" class="text-stone-500 dark:text-stone-400">RuPay, Visa &amp; Mastercard accepted</div>
+            </div>
+          </label>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 px-5 rounded-2xl bg-forest-700 hover:bg-forest-800 text-white font-display font-bold text-sm shadow-soft transition-all active:scale-[0.99]"
+        >
+          <span data-i18n="placeOrderBtn">Place Express Order</span> &bull; <span id="checkoutSubmitAmount">₹0</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- STEP 3: INSTANT ORDER CONFIRMATION RECEIPT -->
+    <div id="drawerReceiptView" class="hidden flex-1 overflow-y-auto px-5 py-6">
+      <div class="rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-6 text-center shadow-card">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 flex items-center justify-center mb-4 animate-pop">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+          </svg>
+        </div>
+
+        <span data-i18n="orderConfirmedBadge" class="inline-block px-3 py-1 rounded-full bg-forest-50 dark:bg-forest-900/60 text-forest-700 dark:text-emerald-300 text-xs font-bold mb-2">
+          Order Confirmed!
+        </span>
+        <h3 data-i18n="orderPackingTitle" class="font-display font-extrabold text-xl text-stone-900 dark:text-white">
+          Packing Your Fresh Basket
+        </h3>
+        <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">
+          <span data-i18n="orderIdLabel">Order ID:</span> <strong id="receiptOrderId" class="font-mono text-stone-800 dark:text-stone-200">#SRB-2026</strong>
+        </p>
+
+        <div class="my-5 p-4 rounded-2xl bg-amberwarm-light/60 dark:bg-amber-500/10 border border-amber-200/70 dark:border-amber-500/20">
+          <div data-i18n="etaDoorstepLabel" class="text-xs font-semibold text-amberwarm-dark dark:text-amber-300">Estimated Doorstep Arrival</div>
+          <div id="receiptCountdown" class="font-display font-extrabold text-2xl text-stone-900 dark:text-white mt-0.5">
+            24:59 mins
+          </div>
+        </div>
+
+        <div id="receiptDetailsBox" class="text-left text-xs space-y-2 border-t border-stone-200/70 dark:border-stone-800 pt-4 text-stone-600 dark:text-stone-300"></div>
+
+        <button
+          type="button"
+          onclick="finishAndResetAfterOrder()"
+          data-i18n="continueShoppingBtn"
+          class="mt-6 w-full py-3 rounded-2xl bg-forest-700 hover:bg-forest-800 text-white font-bold text-sm transition-colors"
+        >
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Sticky Footer CTA -->
+    <div id="drawerFooter" class="hidden p-4 bg-white dark:bg-stone-900 border-t border-stone-200/80 dark:border-stone-800 shrink-0">
+      <button
+        type="button"
+        onclick="switchDrawerStep('checkout')"
+        class="w-full py-3.5 px-5 rounded-2xl bg-forest-700 hover:bg-forest-800 dark:bg-forest-600 dark:hover:bg-forest-700 text-white font-display font-bold text-sm flex items-center justify-between shadow-soft transition-all active:scale-[0.99]"
+      >
+        <span data-i18n="proceedCheckoutBtn">Proceed to Checkout</span>
+        <span class="inline-flex items-center gap-1.5 bg-white/15 px-3 py-1 rounded-xl">
+          <span id="drawerFooterTotal">₹0</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Subtle Toast Notification -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200"
+  >
+    <div class="bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toastMessage">Added to Surabi Basket</span>
+    </div>
+  </div>
+
+  <!-- 9. SELF-CONTAINED VANILLA JAVASCRIPT APPLICATION ENGINE -->
+  <script>
+    function handleImageFallback(imgEl, label, bgHex = '#1B4332') {
+      imgEl.onerror = null;
+      const safeLabel = encodeURIComponent(label || 'Surabi Fresh');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${bgHex}"/>
+            <stop offset="100%" stop-color="#2D6A4F"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#g)"/>
+        <circle cx="200" cy="120" r="44" fill="rgba(255,255,255,0.14)"/>
+        <path d="M200 94c-14 0-24 11-24 25 0 14 24 31 24 31s24-17 24-31c0-14-10-25-24-25z" fill="#FBBF24"/>
+        <text x="200" y="198" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="18" font-weight="700">${decodeURIComponent(safeLabel)}</text>
+        <text x="200" y="222" text-anchor="middle" fill="#D8EBE3" font-family="sans-serif" font-size="12">Surabi Farm Fresh</text>
+      </svg>`;
+      imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    const I18N = {
+      en: {
+        brandName: 'Surabi Store',
+        brandTagline: 'Fresh & Organic Market',
+        topExpress: 'Express 25-Min Delivery Open Now',
+        topFreeDelivery: 'Free Delivery on orders above <strong class="text-amber-300">₹499</strong>',
+        topPromo: 'Use code <strong class="bg-white/15 px-1.5 py-0.5 rounded text-amber-200 font-mono">SURABI10</strong> for 10% OFF',
+        etaTitle: '25 mins delivery',
+        etaSub: 'Tamil Nadu Express',
+        searchPlaceholder: 'Search Ponni rice, onions, cold-pressed oil, idli batter...',
+        mobileSearchPlaceholder: 'Search fresh vegetables, rice, milk, oils...',
+        basketLabel: 'Basket',
+        heroBadge: '🌿 Harvested at Dawn • Delivered in 25 Mins',
+        heroTitle: 'Honest Farm Produce & South Indian Pantry Staples.',
+        heroDesc: 'Handpicked Nilgiri vegetables, aged Thanjavur Ponni rice, wood-pressed Gingelly oil, and stone-ground idli batter—brought straight from trusted local farms to your kitchen.',
+        heroPrimaryBtn: 'Shop Fresh Essentials',
+        heroSecondaryBtn: 'Weekly Combo Deals',
+        bentoPerkTag: 'Smart Basket Perk',
+        bentoOilTag: '100% Wood-Pressed',
+        bentoOilTitle: 'Cold-Pressed Oils & Pure Spices',
+        bentoOilDesc: 'Zero preservatives. Traditional Chekku extracted.',
+        bentoOilCta: 'Explore Pantry →',
+        quickEssentialsTitle: 'Morning Essentials • 1-Tap Quick Add',
+        quickEssentialsSub: 'Daily household staples',
+        catalogSub: 'Showing farm-fresh items available for instant 25-min dispatch',
+        resetFilters: 'Reset filters',
+        emptySearchTitle: 'No matching groceries found',
+        emptySearchDesc: 'Try clearing your search term or switching back to all categories to browse our full neighborhood store.',
+        showAllBtn: 'Show All Groceries',
+        footerDesc: 'Your trusted neighborhood modern grocery market in Tamil Nadu. We partner directly with local farmers and traditional millers to bring fresh produce, aged rice, and pure cold-pressed oils to your doorstep in 25 minutes.',
+        footerHours: '🕒 Open Daily: 6:00 AM – 10:30 PM',
+        footerAislesTitle: 'Shop Aisles',
+        footerCat1: 'Fresh Produce',
+        footerCat2: 'Ponni Rice & Dals',
+        footerCat3: 'Dairy & Fresh Batter',
+        footerCat4: 'Cold-Pressed Oils & Spices',
+        footerCareTitle: 'Neighborhood Care',
+        footerCare1: '100% Freshness Replacement Guarantee',
+        footerCare2: 'FSSAI Certified Hygienic Packing',
+        footerCopy: '© 2026 Surabi Store. Crafted for fresh everyday living.',
+        footerEco: 'Zero-plastic eco-crate delivery available at checkout.',
+        mobileViewBasket: 'View Your Basket',
+        checkoutWord: 'Checkout',
+        drawerTitleCart: 'Your Surabi Basket',
+        drawerTitleCheckout: 'Express Checkout',
+        drawerTitleReceipt: 'Order Receipt',
+        drawerEta: '⚡ Express delivery in 25 mins',
+        emptyCartTitle: 'Your basket is empty',
+        emptyCartDesc: 'Add fresh vegetables, Ponni rice, or morning milk to get started with 25-minute doorstep delivery.',
+        browseAislesBtn: 'Browse Fresh Aisles',
+        subLabel: 'If an item is out of stock:',
+        subOpt1: '📞 Call me before substituting',
+        subOpt2: '🌿 Pick closest fresh/brand match',
+        subOpt3: '🚫 Do not substitute (Skip item)',
+        promoLabel: 'Promo Code (Try <span class="text-forest-700 dark:text-emerald-400 font-mono">SURABI10</span>)',
+        promoPlaceholder: 'Enter coupon code',
+        applyBtn: 'Apply',
+        billSubLabel: 'Item Subtotal',
+        billDiscLabel: 'Promo Discount (10%)',
+        billDelLabel: 'Express Delivery Fee',
+        billTotalLabel: 'Grand Total',
+        freeWord: 'FREE',
+        proceedCheckoutBtn: 'Proceed to Checkout',
+        deliveryDetailsTitle: 'Delivery Details',
+        custNameLabel: 'Full Name *',
+        custNamePlaceholder: 'e.g., Meenakshi Sundaram',
+        custPhoneLabel: 'Mobile Number *',
+        custAddrLabel: 'Delivery Address *',
+        custAddrPlaceholder: 'Door No, Street, Landmark, Neighborhood...',
+        paymentTitle: 'Payment Method',
+        payUpiTitle: 'Instant UPI (GPay / PhonePe)',
+        payUpiSub: 'Zero convenience fee • Instant verification',
+        payCodTitle: 'Cash or QR on Delivery',
+        payCodSub: 'Pay comfortably at your doorstep',
+        payCardTitle: 'Credit / Debit Card',
+        payCardSub: 'RuPay, Visa & Mastercard accepted',
+        placeOrderBtn: 'Place Express Order',
+        orderConfirmedBadge: 'Order Confirmed!',
+        orderPackingTitle: 'Packing Your Fresh Basket',
+        orderIdLabel: 'Order ID:',
+        etaDoorstepLabel: 'Estimated Doorstep Arrival',
+        continueShoppingBtn: 'Continue Shopping',
+        addBtn: '+ Add',
+        offBadge: 'OFF',
+        organicBadge: '🌿 Organic',
+        eachWord: 'each',
+        allFreshHeading: 'All Fresh Groceries',
+        categories: {
+          'All': 'All',
+          'Fresh Produce': 'Fresh Produce',
+          'Staples & Grains': 'Staples & Grains',
+          'Dairy & Bakery': 'Dairy & Bakery',
+          'Oils & Spices': 'Oils & Spices',
+          'Snacks & Beverages': 'Snacks & Beverages'
+        },
+        dietary: {
+          'All Items': 'All Items',
+          'Organic': 'Organic',
+          'Best Seller': 'Best Seller',
+          'Under ₹100': 'Under ₹100'
+        }
+      },
+      ta: {
+        brandName: 'சுரபி ஸ்டோர்',
+        brandTagline: 'புதிய & இயற்கை மளிகை அங்காடி',
+        topExpress: '25 நிமிட விரைவு டெலிவரி இப்போது தொடங்குகிறது',
+        topFreeDelivery: '<strong class="text-amber-300">₹499</strong>-க்கு மேல் ஆர்டர் செய்தால் இலவச டெலிவரி',
+        topPromo: '10% தள்ளுபடிக்கு <strong class="bg-white/15 px-1.5 py-0.5 rounded text-amber-200 font-mono">SURABI10</strong> குறியீட்டைப் பயன்படுத்தவும்',
+        etaTitle: '25 நிமிட டெலிவரி',
+        etaSub: 'தமிழ்நாடு விரைவு சேவை',
+        searchPlaceholder: 'பொன்னி அரிசி, வெங்காயம், செக்கு எண்ணெய், இட்லி மாவு தேடுக...',
+        mobileSearchPlaceholder: 'காய்கறிகள், அரிசி, பால், எண்ணெய் தேடுக...',
+        basketLabel: 'கூடை',
+        heroBadge: '🌿 அதிகாலை அறுவடை • 25 நிமிடங்களில் உங்கள் வீட்டில்',
+        heroTitle: 'தரமான பண்ணைக் காய்கறிகள் & தென்னிந்திய மளிகைப் பொருட்கள்.',
+        heroDesc: 'நீலகிரி புதிய காய்கறிகள், பழைய தஞ்சாவூர் பொன்னி அரிசி, மரச்செக்கு நல்லெண்ணெய் மற்றும் ஆட்டுக்கல் இட்லி மாவு—உள்ளூர் விவசாயிகளிடமிருந்து நேரடியாக உங்கள் சமையலறைக்கு.',
+        heroPrimaryBtn: 'பொருட்களை வாங்குங்கள்',
+        heroSecondaryBtn: 'வாராந்திர சலுகைகள்',
+        bentoPerkTag: 'ஸ்மார்ட் கூடை சலுகை',
+        bentoOilTag: '100% மரச்செக்கு',
+        bentoOilTitle: 'மரச்செக்கு எண்ணெய் & தூய மசாலாக்கள்',
+        bentoOilDesc: 'ரசாயன கலப்படமற்றது. பாரம்பரிய முறையில் தயாரிக்கப்பட்டது.',
+        bentoOilCta: 'மளிகைப் பகுதிக்குச் செல்ல →',
+        quickEssentialsTitle: 'காலை அத்தியாவசியப் பொருட்கள் • 1-கிளிக் சேர்க்கை',
+        quickEssentialsSub: 'தினசரி வீட்டுத் தேவைகள்',
+        catalogSub: '25 நிமிட விரைவு டெலிவரிக்குத் தயாராக உள்ள புதிய பொருட்கள்',
+        resetFilters: 'வடிகட்டிகளை நீக்கு',
+        emptySearchTitle: 'பொருந்தும் மளிகைப் பொருட்கள் இல்லை',
+        emptySearchDesc: 'தேடல் வார்த்தையை மாற்றிப் பார்க்கவும் அல்லது அனைத்து வகைகளையும் தேர்ந்தெடுக்கவும்.',
+        showAllBtn: 'அனைத்து பொருட்களையும் காட்டு',
+        footerDesc: 'தமிழ்நாட்டின் நம்பகமான நவீன மளிகை அங்காடி. உள்ளூர் விவசாயிகள் மற்றும் பாரம்பரிய ஆலைகளுடன் இணைந்து புதிய காய்கறிகள், பழைய அரிசி மற்றும் மரச்செக்கு எண்ணெய்களை 25 நிமிடங்களில் உங்கள் வீட்டு வாசலில் சேர்க்கிறோம்.',
+        footerHours: '🕒 தினமும் திறந்திருக்கும்: காலை 6:00 – இரவு 10:30',
+        footerAislesTitle: 'பொருள் பிரிவுகள்',
+        footerCat1: 'புதிய காய்கறிகள் & பழங்கள்',
+        footerCat2: 'பொன்னி அரிசி & பருப்பு வகைகள்',
+        footerCat3: 'பால் & புதிய இட்லி மாவு',
+        footerCat4: 'மரச்செக்கு எண்ணெய் & மசாலா',
+        footerCareTitle: 'வாடிக்கையாளர் சேவை',
+        footerCare1: '100% தர உத்தரவாதம் & உடனடி மாற்றம்',
+        footerCare2: 'FSSAI சான்றளிக்கப்பட்ட சுகாதார பேக்கிங்',
+        footerCopy: '© 2026 சுரபி ஸ்டோர். ஆரோக்கியமான அன்றாட வாழ்விற்காக.',
+        footerEco: 'பிளாஸ்டிக் இல்லாத சுற்றுச்சூழல் கூடை டெலிவரி வசதி உண்டு.',
+        mobileViewBasket: 'உங்கள் கூடையைப் பார்க்க',
+        checkoutWord: 'ஆர்டர் செய்',
+        drawerTitleCart: 'உங்கள் சுரபி கூடை',
+        drawerTitleCheckout: 'விரைவு செக்-அவுட்',
+        drawerTitleReceipt: 'ஆர்டர் ரசீது',
+        drawerEta: '⚡ 25 நிமிடங்களில் விரைவு டெலிவரி',
+        emptyCartTitle: 'உங்கள் கூடை காலியாக உள்ளது',
+        emptyCartDesc: '25 நிமிட டெலிவரியைத் தொடங்க புதிய காய்கறிகள், பொன்னி அரிசி அல்லது காலைப் பாலைச் சேர்க்கவும்.',
+        browseAislesBtn: 'பொருட்களைத் தேர்ந்தெடுக்க',
+        subLabel: 'பொருள் கையிருப்பில் இல்லையென்றால்:',
+        subOpt1: '📞 மாற்றுவதற்கு முன் என்னை அழைக்கவும்',
+        subOpt2: '🌿 நெருக்கமான தரமான பொருளைத் தேர்ந்தெடுக்கவும்',
+        subOpt3: '🚫 மாற்ற வேண்டாம் (பணத்தைத் திரும்பப் பெறவும்)',
+        promoLabel: 'சலுகைக் குறியீடு (<span class="text-forest-700 dark:text-emerald-400 font-mono">SURABI10</span> முயற்சிக்கவும்)',
+        promoPlaceholder: 'கூப்பன் குறியீட்டை உள்ளிடவும்',
+        applyBtn: 'பயன்படுத்து',
+        billSubLabel: 'பொருட்களின் கூட்டுத்தொகை',
+        billDiscLabel: 'சலுகைத் தள்ளுபடி (10%)',
+        billDelLabel: 'விரைவு டெலிவரி கட்டணம்',
+        billTotalLabel: 'மொத்தத் தொகை',
+        freeWord: 'இலவசம்',
+        proceedCheckoutBtn: 'செக்-அவுட் செய்ய தொடரவும்',
+        deliveryDetailsTitle: 'டெலிவரி விவரங்கள்',
+        custNameLabel: 'முழுப் பெயர் *',
+        custNamePlaceholder: 'எ.கா., மீனாட்சி சுந்தரம்',
+        custPhoneLabel: 'கைபேசி எண் *',
+        custAddrLabel: 'டெலிவரி முகவரி *',
+        custAddrPlaceholder: 'வீட்டு எண், தெரு, அடையாளம், பகுதி...',
+        paymentTitle: 'கட்டண முறை',
+        payUpiTitle: 'உடனடி UPI (GPay / PhonePe)',
+        payUpiSub: 'கூடுதல் கட்டணம் இல்லை • உடனடி உறுதிப்படுத்தல்',
+        payCodTitle: 'டெலிவரியின் போது பணம் / QR',
+        payCodSub: 'உங்கள் வீட்டு வாசலில் எளிதாகச் செலுத்தலாம்',
+        payCardTitle: 'கிரெடிட் / டெபிட் கார்டு',
+        payCardSub: 'RuPay, Visa & Mastercard ஏற்கப்படும்',
+        placeOrderBtn: 'விரைவு ஆர்டரை உறுதி செய்',
+        orderConfirmedBadge: 'ஆர்டர் உறுதி செய்யப்பட்டது!',
+        orderPackingTitle: 'உங்கள் புதிய கூடை தயாராகிறது',
+        orderIdLabel: 'ஆர்டர் எண்:',
+        etaDoorstepLabel: 'வீடு வந்து சேரும் நேரம்',
+        continueShoppingBtn: 'தொடர்ந்து பொருட்கள் வாங்க',
+        addBtn: '+ சேர்',
+        offBadge: 'தள்ளுபடி',
+        organicBadge: '🌿 இயற்கை',
+        eachWord: 'ஒன்று',
+        allFreshHeading: 'அனைத்து புதிய மளிகைப் பொருட்கள்',
+        categories: {
+          'All': 'அனைத்தும்',
+          'Fresh Produce': 'காய்கறிகள் & பழங்கள்',
+          'Staples & Grains': 'அரிசி & பருப்பு',
+          'Dairy & Bakery': 'பால் & மாவு',
+          'Oils & Spices': 'எண்ணெய் & மசாலா',
+          'Snacks & Beverages': 'தின்பண்டங்கள் & காபி'
+        },
+        dietary: {
+          'All Items': 'அனைத்து பொருட்கள்',
+          'Organic': 'இயற்கை (Organic)',
+          'Best Seller': 'அதிகம் விற்பனையாகும்',
+          'Under ₹100': '₹100-க்குள்'
+        }
+      }
+    };
+
+    function translateVariantLabel(label) {
+      if (state.lang !== 'ta') return label;
+      return label
+        .replace('Pack', 'பாக்கெட்')
+        .replace('Family', 'குடும்ப பேக்')
+        .replace('Litre', 'லிட்டர்')
+        .replace('Eggs', 'முட்டைகள்')
+        .replace('pcs', 'எண்ணிக்கை');
+    }
+
+    const PRODUCTS = [
+      {
+        id: 'prod-ponni-rice',
+        name: 'Aged Thanjavur Ponni Boiled Rice',
+        nameTa: 'பழைய தஞ்சாவூர் பொன்னி புழுங்கல் அரிசி',
+        subtitle: '12-month steam aged, soft & fluffy grains',
+        subtitleTa: '12 மாதங்கள் பதப்படுத்தப்பட்ட மென்மையான அரிசி',
+        category: 'Staples & Grains',
+        tags: ['Best Seller'],
+        isQuickEssential: false,
+        image: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80',
+        variants: [
+          { label: '5 kg', price: 345, mrp: 390 },
+          { label: '10 kg', price: 660, mrp: 760 },
+          { label: '25 kg', price: 1590, mrp: 1850 }
+        ]
+      },
+      {
+        id: 'prod-idli-batter',
+        name: 'Stone-Ground Idli & Dosa Batter',
+        nameTa: 'ஆட்டுக்கல் இட்லி & தோசை மாவு',
+        subtitle: 'Traditional wet-grinder fermented, zero soda',
+        subtitleTa: 'பாரம்பரிய முறையில் அரைத்தது, சோடா கலப்படமற்றது',
+        category: 'Dairy & Bakery',
+        tags: ['Best Seller', 'Under ₹100'],
+        isQuickEssential: true,
+        image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80',
+        variants: [
+          { label: '1 kg Pack', price: 78, mrp: 90 },
+          { label: '2 kg Family', price: 148, mrp: 175 }
+        ]
+      },
+      {
+        id: 'prod-organic-tomato',
+        name: 'Farm-Fresh Nattu Tomatoes',
+        nameTa: 'பண்ணை புதிய நாட்டு தக்காளி',
+        subtitle: 'Tangy local harvest from Dindigul farms',
+        subtitleTa: 'திண்டுக்கல் தோட்டங்களிலிருந்து நேரடி அறுவடை',
+        category: 'Fresh Produce',
+        tags: ['Organic', 'Under ₹100'],
+        isQuickEssential: false,
+        image: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80',
+        variants: [
+          { label: '500 g', price: 28, mrp: 36 },
+          { label: '1 kg', price: 52, mrp: 68 }
+        ]
+      },
+      {
+        id: 'prod-gingelly-oil',
+        name: 'Wood-Pressed Gingelly (Sesame) Oil',
+        nameTa: 'வாகை மரச்செக்கு நல்லெண்ணெய்',
+        subtitle: 'Vaagai Mara Chekku cold-pressed with palm jaggery',
+        subtitleTa: 'பனைவெல்லம் சேர்த்து ஆட்டிய சுத்தமான நல்லெண்ணெய்',
+        category: 'Oils & Spices',
+        tags: ['Organic', 'Best Seller'],
+        isQuickEssential: false,
+        image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80',
+        variants: [
+          { label: '500 ml', price: 215, mrp: 250 },
+          { label: '1 Litre', price: 410, mrp: 480 }
+        ]
+      },
+      {
+        id: 'prod-farm-milk',
+        name: 'Surabi Farm Fresh Standardized Milk',
+        nameTa: 'சுரபி பண்ணை புதிய பசும்பால்',
+        subtitle: 'Pasteurized morning pouch, rich cream',
+        subtitleTa: 'காலை நேரத்து புதிய மற்றும் சத்தான பால்',
+        category: 'Dairy & Bakery',
+        tags: ['Under ₹100'],
+        isQuickEssential: true,
+        image: 'https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=600&q=80',
+        variants: [
+          { label: '500 ml', price: 32, mrp: 34 },
+          { label: '1 Litre', price: 62, mrp: 66 }
+        ]
+      },
+      {
+        id: 'prod-yelakki-banana',
+        name: 'Hill-Grown Yelakki Small Bananas',
+        nameTa: 'மலை ஏலக்கி வாழைப்பழம்',
+        subtitle: 'Naturally ripened, sweet & aromatic',
+        subtitleTa: 'இயற்கையாகப் பழுத்த இனிப்பான வாழைப்பழம்',
+        category: 'Fresh Produce',
+        tags: ['Organic', 'Best Seller', 'Under ₹100'],
+        isQuickEssential: true,
+        image: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80',
+        variants: [
+          { label: '500 g (6-8 pcs)', price: 54, mrp: 65 },
+          { label: '1 kg', price: 98, mrp: 120 }
+        ]
+      },
+      {
+        id: 'prod-toor-dal',
+        name: 'Unpolished Farm Toor Dal (Thuvaram Paruppu)',
+        nameTa: 'தீட்டாத நாட்டு துவரம் பருப்பு',
+        subtitle: 'Protein-rich, quick cooking for sambar',
+        subtitleTa: 'சுவையான சாம்பாருக்கு ஏற்ற புரதச்சத்து நிறைந்த பருப்பு',
+        category: 'Staples & Grains',
+        tags: ['Organic'],
+        isQuickEssential: false,
+        image: 'https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=600&q=80',
+        variants: [
+          { label: '500 g', price: 94, mrp: 112 },
+          { label: '1 kg', price: 182, mrp: 215 }
+        ]
+      },
+      {
+        id: 'prod-country-eggs',
+        name: 'Free-Range Country Brown Eggs',
+        nameTa: 'நாட்டுக்கோழி முட்டைகள்',
+        subtitle: 'Nutrient-dense, hygienically packed',
+        subtitleTa: 'சத்து நிறைந்த சுத்தமான நாட்டுக்கோழி முட்டைகள்',
+        category: 'Dairy & Bakery',
+        tags: ['Best Seller', 'Under ₹100'],
+        isQuickEssential: true,
+        image: 'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=600&q=80',
+        variants: [
+          { label: '6 Eggs', price: 68, mrp: 80 },
+          { label: '12 Eggs', price: 132, mrp: 155 }
+        ]
+      },
+      {
+        id: 'prod-sambar-onion',
+        name: 'Onions[Small] (Chinna Ulli)',
+        nameTa: 'சின்ன வெங்காயம் (சாம்பார் வெங்காயம்)',
+        subtitle: 'Hand-sorted pungent red shallots',
+        subtitleTa: 'தேர்ந்தெடுக்கப்பட்ட தரமான சிவப்பு சின்ன வெங்காயம்',
+        category: 'Fresh Produce',
+        tags: ['Under ₹100'],
+        isQuickEssential: false,
+        image: 'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?auto=format&fit=crop&w=600&q=80',
+        variants: [
+          { label: '500 g', price: 42, mrp: 55 },
+          { label: '1 kg', price: 79, mrp: 98 }
+        ]
+      },
+      {
+        id: 'prod-big-onion',
+        name: 'Onions[Big] (Periya ulli)',
+        nameTa: 'பெரிய வெங்காயம் (பல்லாரி)',
+        subtitle: 'Fresh, crisp farm-picked red onions',
+        subtitleTa: 'பண்ணையிலிருந்து நேரடியாக வந்த புதிய பெரிய வெங்காயம்',
+        category: 'Fresh Produce',
+        tags: ['Under ₹100'],
+        isQuickEssential: false,
+        image: 'https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=600&q=80',
+        variants: [
+          { label: '500 g', price: 24, mrp: 32 },
+          { label: '1 kg', price: 45, mrp: 60 }
+        ]
+      },
+      {
+        id: 'prod-turmeric-powder',
+        name: 'Erode Salem Pure Turmeric Powder',
+        nameTa: 'ஈரோடு & சேலம் தூய விரலி மஞ்சள் தூள்',
+        subtitle: 'High curcumin heirloom rhizomes, sun-dried',
+        subtitleTa: 'அதிக குர்குமின் சத்து கொண்ட இயற்கை மஞ்சள் தூள்',
+        category: 'Oils & Spices',
+        tags: ['Organic', 'Under ₹100'],
+        isQuickEssential: false,
+        image: 'https://images.unsplash.com/photo-1615485500704-8e990f9900f7?auto=format&fit=crop&w=600&q=80',
+        variants: [
+          { label: '200 g', price: 76, mrp: 92 },
+          { label: '500 g', price: 175, mrp: 210 }
+        ]
+      },
+      {
+        id: 'prod-filter-coffee',
+        name: 'Chikmagalur 80:20 Filter Coffee Powder',
+        nameTa: '80:20 பில்டர் காபி தூள்',
+        subtitle: 'Freshly roasted Peaberry & Plantation A blend',
+        subtitleTa: 'புதிதாக வறுத்து அரைத்த நறுமணமிக்க பில்டர் காபி தூள்',
+        category: 'Snacks & Beverages',
+        tags: ['Best Seller'],
+        isQuickEssential: false,
+        image: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=600&q=80',
+        variants: [
+          { label: '250 g', price: 145, mrp: 170 },
+          { label: '500 g', price: 275, mrp: 320 }
+        ]
+      },
+      {
+        id: 'prod-banana-chips',
+        name: 'Nendran Coconut Oil Banana Chips',
+        nameTa: 'தேங்காய் எண்ணெய் நேந்திரம் சிப்ஸ்',
+        subtitle: 'Crisp Nendran slices fried in pure coconut oil',
+        subtitleTa: 'சுத்தமான தேங்காய் எண்ணெயில் பொரித்த மொறுமொறு சிப்ஸ்',
+        category: 'Snacks & Beverages',
+        tags: ['Best Seller', 'Under ₹100'],
+        isQuickEssential: false,
+        image: 'https://images.unsplash.com/photo-1621447504864-d8686e12698c?auto=format&fit=crop&w=600&q=80',
+        variants: [
+          { label: '200 g', price: 85, mrp: 105 },
+          { label: '400 g', price: 162, mrp: 195 }
+        ]
+      }
+    ];
+
+    const CATEGORIES = [
+      'All',
+      'Fresh Produce',
+      'Staples & Grains',
+      'Dairy & Bakery',
+      'Oils & Spices',
+      'Snacks & Beverages'
+    ];
+
+    const DIETARY_FILTERS = ['All Items', 'Organic', 'Best Seller', 'Under ₹100'];
+    const FREE_DELIVERY_THRESHOLD = 499;
+    const DELIVERY_FEE = 29;
+
+    let state = {
+      lang: 'en',
+      selectedCategory: 'All',
+      selectedDietary: 'All Items',
+      searchQuery: '',
+      selectedVariants: {},
+      cart: [],
+      promoApplied: false,
+      drawerStep: 'cart',
+      countdownInterval: null
+    };
+
+    PRODUCTS.forEach(p => {
+      state.selectedVariants[p.id] = 0;
+    });
+
+    try {
+      const savedCart = JSON.parse(localStorage.getItem('surabi_cart_v1'));
+      if (Array.isArray(savedCart)) {
+        state.cart = savedCart;
+      }
+      const savedTheme = localStorage.getItem('surabi_theme');
+      if (savedTheme === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+      const savedLang = localStorage.getItem('surabi_lang');
+      if (savedLang === 'ta' || savedLang === 'en') {
+        state.lang = savedLang;
+      }
+    } catch (e) {}
+
+    function persistCart() {
+      try {
+        localStorage.setItem('surabi_cart_v1', JSON.stringify(state.cart));
+      } catch (e) {}
+    }
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+    }
+
+    function getProductName(product) {
+      return state.lang === 'ta' && product.nameTa ? product.nameTa : product.name;
+    }
+
+    function getProductSubtitle(product) {
+      return state.lang === 'ta' && product.subtitleTa ? product.subtitleTa : product.subtitle;
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang === 'ta' ? 'ta' : 'en';
+      document.documentElement.lang = state.lang;
+      try {
+        localStorage.setItem('surabi_lang', state.lang);
+      } catch (e) {}
+
+      const btnEn = document.getElementById('langBtnEn');
+      const btnTa = document.getElementById('langBtnTa');
+      if (state.lang === 'en') {
+        btnEn.className = 'px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-forest-700 text-white';
+        btnTa.className = 'px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all text-stone-600 dark:text-stone-300 hover:text-forest-700';
+      } else {
+        btnTa.className = 'px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-forest-700 text-white';
+        btnEn.className = 'px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all text-stone-600 dark:text-stone-300 hover:text-forest-700';
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        el.innerHTML = t(key);
+      });
+
+      document.getElementById('desktopSearchInput').placeholder = t('searchPlaceholder');
+      document.getElementById('mobileSearchInput').placeholder = t('mobileSearchPlaceholder');
+      document.getElementById('promoInput').placeholder = t('promoPlaceholder');
+      document.getElementById('custName').placeholder = t('custNamePlaceholder');
+      document.getElementById('custAddress').placeholder = t('custAddrPlaceholder');
+
+      renderFilterPills();
+      updateAllUI();
+      if (state.drawerStep) {
+        const title = document.getElementById('drawerTitle');
+        if (state.drawerStep === 'cart') title.textContent = t('drawerTitleCart');
+        else if (state.drawerStep === 'checkout') title.textContent = t('drawerTitleCheckout');
+        else if (state.drawerStep === 'receipt') title.textContent = t('drawerTitleReceipt');
+      }
+    }
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('surabi_theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    });
+
+    let toastTimeout;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const text = document.getElementById('toastMessage');
+      text.textContent = msg;
+      banner.classList.remove('opacity-0', 'translate-y-3');
+      banner.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('opacity-0', 'translate-y-3');
+        banner.classList.remove('opacity-100', 'translate-y-0');
+      }, 2100);
+    }
+
+    const desktopSearchInput = document.getElementById('desktopSearchInput');
+    const mobileSearchInput = document.getElementById('mobileSearchInput');
+    const clearDesktopSearch = document.getElementById('clearDesktopSearch');
+    const clearMobileSearch = document.getElementById('clearMobileSearch');
+
+    function handleSearchChange(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      desktopSearchInput.value = val;
+      mobileSearchInput.value = val;
+      clearDesktopSearch.classList.toggle('hidden', !val);
+      clearMobileSearch.classList.toggle('hidden', !val);
+      renderCatalog();
+    }
+
+    desktopSearchInput.addEventListener('input', (e) => handleSearchChange(e.target.value));
+    mobileSearchInput.addEventListener('input', (e) => handleSearchChange(e.target.value));
+    clearDesktopSearch.addEventListener('click', () => handleSearchChange(''));
+    clearMobileSearch.addEventListener('click', () => handleSearchChange(''));
+
+    function selectCategoryFilter(cat) {
+      state.selectedCategory = cat;
+      renderFilterPills();
+      renderCatalog();
+    }
+
+    function selectDietaryFilter(tag) {
+      state.selectedDietary = tag;
+      renderFilterPills();
+      renderCatalog();
+    }
+
+    function resetAllFilters() {
+      state.selectedCategory = 'All';
+      state.selectedDietary = 'All Items';
+      handleSearchChange('');
+      renderFilterPills();
+      renderCatalog();
+    }
+
+    function getFilteredProducts() {
+      return PRODUCTS.filter(product => {
+        if (state.selectedCategory !== 'All' && product.category !== state.selectedCategory) {
+          return false;
+        }
+        if (state.selectedDietary !== 'All Items') {
+          if (state.selectedDietary === 'Under ₹100') {
+            const activeVariant = product.variants[state.selectedVariants[product.id] || 0];
+            if (activeVariant.price >= 100 && !product.tags.includes('Under ₹100')) return false;
+          } else if (!product.tags.includes(state.selectedDietary)) {
+            return false;
+          }
+        }
+        if (state.searchQuery) {
+          const haystack = `${product.name} ${product.nameTa || ''} ${product.subtitle} ${product.subtitleTa || ''} ${product.category} ${product.tags.join(' ')}`.toLowerCase();
+          if (!haystack.includes(state.searchQuery)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderFilterPills() {
+      const catContainer = document.getElementById('categoryPillsContainer');
+      const dietContainer = document.getElementById('dietaryPillsContainer');
+
+      catContainer.innerHTML = CATEGORIES.map(cat => {
+        const count = cat === 'All'
+          ? PRODUCTS.length
+          : PRODUCTS.filter(p => p.category === cat).length;
+        const active = state.selectedCategory === cat;
+        const label = I18N[state.lang].categories[cat] || cat;
+        return `
+          <button
+            type="button"
+            onclick="selectCategoryFilter('${cat}')"
+            class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl text-xs font-bold transition-all ${
+              active
+                ? 'bg-forest-700 dark:bg-emerald-600 text-white shadow-sm'
+                : 'bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-300 border border-stone-200/80 dark:border-stone-800 hover:border-forest-600/40'
+            }"
+          >
+            <span>${label}</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[10px] ${
+              active ? 'bg-white/20 text-white' : 'bg-stone-100 dark:bg-stone-800 text-stone-500 dark:text-stone-400'
+            }">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      dietContainer.innerHTML = DIETARY_FILTERS.map(tag => {
+        const active = state.selectedDietary === tag;
+        const label = I18N[state.lang].dietary[tag] || tag;
+        return `
+          <button
+            type="button"
+            onclick="selectDietaryFilter('${tag}')"
+            class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+              active
+                ? 'bg-amberwarm text-white shadow-xs'
+                : 'bg-stone-200/60 dark:bg-stone-800/80 text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-800'
+            }"
+          >
+            ${tag === 'Organic' ? '🌿 ' : tag === 'Best Seller' ? '⭐ ' : ''}${label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function getCartItem(productId, variantIndex) {
+      const key = `${productId}__${variantIndex}`;
+      return state.cart.find(item => item.key === key);
+    }
+
+    function addToCart(productId, variantIndex) {
+      const key = `${productId}__${variantIndex}`;
+      const existing = state.cart.find(item => item.key === key);
+      const product = PRODUCTS.find(p => p.id === productId);
+      const variant = product.variants[variantIndex];
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          key,
+          productId,
+          variantIndex,
+          qty: 1
+        });
+      }
+
+      persistCart();
+      updateAllUI();
+      const displayName = getProductName(product);
+      const displayVariant = translateVariantLabel(variant.label);
+      showToast(
+        state.lang === 'ta'
+          ? `${displayName} (${displayVariant}) கூடையில் சேர்க்கப்பட்டது`
+          : `Added ${displayName} (${displayVariant})`
+      );
+    }
+
+    function updateCartQty(key, delta) {
+      const idx = state.cart.findIndex(item => item.key === key);
+      if (idx === -1) return;
+
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) {
+        state.cart.splice(idx, 1);
+      }
+
+      persistCart();
+      updateAllUI();
+    }
+
+    function removeCartItem(key) {
+      state.cart = state.cart.filter(item => item.key !== key);
+      persistCart();
+      updateAllUI();
+    }
+
+    function selectProductVariant(productId, variantIndex) {
+      state.selectedVariants[productId] = variantIndex;
+      renderCatalog();
+    }
+
+    function renderQuickEssentials() {
+      const container = document.getElementById('quickEssentialsStrip');
+      const essentials = PRODUCTS.filter(p => p.isQuickEssential);
+
+      container.innerHTML = essentials.map(product => {
+        const vIdx = 0;
+        const variant = product.variants[vIdx];
+        const cartItem = getCartItem(product.id, vIdx);
+        const key = `${product.id}__${vIdx}`;
+        const pName = getProductName(product);
+
+        return `
+          <div class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 p-3 flex items-center gap-3 shadow-card hover:border-forest-600/40 transition-all">
+            <img
+              src="${product.image}"
+              alt="${pName}"
+              onerror="handleImageFallback(this, '${product.name.replace(/'/g, '')}')"
+              class="w-14 h-14 rounded-xl object-cover shrink-0 bg-stone-100 dark:bg-stone-800"
+            />
+            <div class="min-w-0 flex-1">
+              <h3 class="font-semibold text-xs text-stone-900 dark:text-white truncate">${pName}</h3>
+              <p class="text-[11px] text-stone-500 dark:text-stone-400">${translateVariantLabel(variant.label)}</p>
+              <div class="flex items-center justify-between mt-1.5 gap-1">
+                <span class="font-bold text-xs text-stone-900 dark:text-white">₹${variant.price}</span>
+                ${
+                  cartItem
+                    ? `<div class="inline-flex items-center bg-forest-700 text-white rounded-lg text-xs font-bold animate-pop">
+                        <button type="button" onclick="updateCartQty('${key}', -1)" aria-label="Decrease quantity" class="px-2 py-0.5 hover:bg-forest-800 rounded-l-lg">&minus;</button>
+                        <span class="px-1.5">${cartItem.qty}</span>
+                        <button type="button" onclick="updateCartQty('${key}', 1)" aria-label="Increase quantity" class="px-2 py-0.5 hover:bg-forest-800 rounded-r-lg">+</button>
+                      </div>`
+                    : `<button type="button" onclick="addToCart('${product.id}', ${vIdx})" class="px-2.5 py-1 rounded-lg bg-forest-50 dark:bg-forest-900/60 text-forest-700 dark:text-emerald-300 hover:bg-forest-700 hover:text-white text-xs font-bold transition-colors">${t('addBtn')}</button>`
+                }
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('productGrid');
+      const emptyBox = document.getElementById('emptyStateBox');
+      const countBadge = document.getElementById('productCountBadge');
+      const heading = document.getElementById('catalogHeading');
+      const resetBtn = document.getElementById('resetFiltersBtn');
+
+      const filtered = getFilteredProducts();
+      countBadge.textContent = state.lang === 'ta'
+        ? `${filtered.length} பொருட்கள்`
+        : `${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}`;
+      heading.textContent = state.selectedCategory === 'All'
+        ? t('allFreshHeading')
+        : (I18N[state.lang].categories[state.selectedCategory] || state.selectedCategory);
+
+      const hasActiveFilters = state.selectedCategory !== 'All' || state.selectedDietary !== 'All Items' || state.searchQuery !== '';
+      resetBtn.classList.toggle('hidden', !hasActiveFilters);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(product => {
+        const selectedIdx = state.selectedVariants[product.id] || 0;
+        const variant = product.variants[selectedIdx];
+        const discountPct = Math.round(((variant.mrp - variant.price) / variant.mrp) * 100);
+        const cartItem = getCartItem(product.id, selectedIdx);
+        const cartKey = `${product.id}__${selectedIdx}`;
+        const pName = getProductName(product);
+        const pSub = getProductSubtitle(product);
+        const pCat = I18N[state.lang].categories[product.category] || product.category;
+
+        return `
+          <article class="group rounded-3xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 p-3.5 sm:p-4 shadow-card hover:shadow-soft hover:border-forest-600/35 transition-all flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-stone-100 dark:bg-stone-800 mb-3">
+                <img
+                  src="${product.image}"
+                  alt="${pName}"
+                  loading="lazy"
+                  onerror="handleImageFallback(this, '${product.name.replace(/'/g, '')}')"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                ${discountPct > 0 ? `
+                  <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-forest-700 text-white text-[11px] font-bold shadow-xs">
+                    ${discountPct}% ${t('offBadge')}
+                  </span>
+                ` : ''}
+                ${product.tags.includes('Organic') ? `
+                  <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-lg bg-white/90 dark:bg-stone-900/90 backdrop-blur-xs text-forest-700 dark:text-emerald-300 text-[10px] font-bold">
+                    ${t('organicBadge')}
+                  </span>
+                ` : ''}
+              </div>
+
+              <div class="text-[11px] font-semibold text-stone-400 dark:text-stone-500 mb-0.5">
+                ${pCat}
+              </div>
+              <h3 class="font-display font-bold text-sm sm:text-base text-stone-900 dark:text-white leading-snug line-clamp-2">
+                ${pName}
+              </h3>
+              <p class="text-xs text-stone-500 dark:text-stone-400 line-clamp-1 mt-0.5">
+                ${pSub}
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 mt-3">
+                ${product.variants.map((v, idx) => `
+                  <button
+                    type="button"
+                    onclick="selectProductVariant('${product.id}', ${idx})"
+                    class="px-2.5 py-1 rounded-xl text-[11px] font-semibold border transition-all ${
+                      idx === selectedIdx
+                        ? 'bg-forest-50 dark:bg-forest-900/60 border-forest-700 dark:border-emerald-500 text-forest-800 dark:text-emerald-300'
+                        : 'bg-transparent border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-400 hover:border-stone-400'
+                    }"
+                  >
+                    ${translateVariantLabel(v.label)}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-4 mt-3 border-t border-stone-100 dark:border-stone-800/80">
+              <div>
+                <div class="font-display font-extrabold text-base sm:text-lg text-stone-900 dark:text-white leading-none">
+                  ₹${variant.price}
+                </div>
+                ${variant.mrp > variant.price ? `
+                  <div class="text-[11px] text-stone-400 line-through mt-0.5">₹${variant.mrp}</div>
+                ` : ''}
+              </div>
+
+              ${
+                cartItem
+                  ? `
+                    <div class="inline-flex items-center bg-forest-700 dark:bg-emerald-600 text-white rounded-2xl shadow-sm animate-pop">
+                      <button
+                        type="button"
+                        onclick="updateCartQty('${cartKey}', -1)"
+                        aria-label="Decrease quantity of ${pName}"
+                        class="w-9 h-9 flex items-center justify-center font-bold text-base hover:bg-forest-800 dark:hover:bg-emerald-700 rounded-l-2xl transition-colors"
+                      >&minus;</button>
+                      <span class="px-2.5 font-extrabold text-sm select-none">${cartItem.qty}</span>
+                      <button
+                        type="button"
+                        onclick="updateCartQty('${cartKey}', 1)"
+                        aria-label="Increase quantity of ${pName}"
+                        class="w-9 h-9 flex items-center justify-center font-bold text-base hover:bg-forest-800 dark:hover:bg-emerald-700 rounded-r-2xl transition-colors"
+                      >+</button>
+                    </div>
+                  `
+                  : `
+                    <button
+                      type="button"
+                      onclick="addToCart('${product.id}', ${selectedIdx})"
+                      class="inline-flex items-center gap-1 px-4 py-2.5 rounded-2xl bg-forest-50 hover:bg-forest-700 dark:bg-forest-900/60 dark:hover:bg-emerald-600 text-forest-800 hover:text-white dark:text-emerald-300 dark:hover:text-white border border-forest-200/80 dark:border-forest-800 font-bold text-xs sm:text-sm transition-all active:scale-95"
+                    >
+                      <span>${t('addBtn')}</span>
+                    </button>
+                  `
+              }
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function getCartTotals() {
+      let itemCount = 0;
+      let subtotal = 0;
+
+      state.cart.forEach(entry => {
+        const product = PRODUCTS.find(p => p.id === entry.productId);
+        if (!product) return;
+        const variant = product.variants[entry.variantIndex];
+        itemCount += entry.qty;
+        subtotal += variant.price * entry.qty;
+      });
+
+      const discount = state.promoApplied ? Math.round(subtotal * 0.10) : 0;
+      const discountedSubtotal = subtotal - discount;
+      const deliveryFee = subtotal === 0 || discountedSubtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
+      const grandTotal = discountedSubtotal + deliveryFee;
+
+      return { itemCount, subtotal, discount, discountedSubtotal, deliveryFee, grandTotal };
+    }
+
+    function applyPromoCode() {
+      const input = document.getElementById('promoInput');
+      const feedback = document.getElementById('promoFeedback');
+      const code = input.value.trim().toUpperCase();
+
+      feedback.classList.remove('hidden', 'text-emerald-600', 'text-rose-500');
+      if (code === 'SURABI10') {
+        state.promoApplied = true;
+        feedback.textContent = state.lang === 'ta'
+          ? '✓ SURABI10 ஏற்கப்பட்டது! 10% தள்ளுபடி கிடைத்துள்ளது.'
+          : '✓ SURABI10 applied! You saved 10% on your basket.';
+        feedback.classList.add('text-emerald-600');
+        updateAllUI();
+      } else {
+        state.promoApplied = false;
+        feedback.textContent = state.lang === 'ta'
+          ? 'தவறான குறியீடு. 10% தள்ளுபடிக்கு SURABI10 முயற்சிக்கவும்.'
+          : 'Invalid code. Try SURABI10 for 10% off.';
+        feedback.classList.add('text-rose-500');
+        updateAllUI();
+      }
+    }
+
+    function renderCartDrawer() {
+      const { itemCount, subtotal, discount, discountedSubtotal, deliveryFee, grandTotal } = getCartTotals();
+
+      const headerBadge = document.getElementById('headerCartBadge');
+      headerBadge.textContent = itemCount;
+
+      const mobileFloat = document.getElementById('mobileFloatingCart');
+      if (itemCount > 0) {
+        mobileFloat.classList.remove('hidden');
+        document.getElementById('mobileFloatCount').textContent = itemCount;
+        document.getElementById('mobileFloatTotal').textContent = `₹${grandTotal}`;
+      } else {
+        mobileFloat.classList.add('hidden');
+      }
+
+      const pct = Math.min(100, Math.round((discountedSubtotal / FREE_DELIVERY_THRESHOLD) * 100));
+      const remaining = Math.max(0, FREE_DELIVERY_THRESHOLD - discountedSubtotal);
+
+      document.getElementById('heroDeliveryProgressBar').style.width = `${pct}%`;
+      document.getElementById('heroDeliverySubtext').textContent = state.lang === 'ta'
+        ? `கூடையில் ₹${discountedSubtotal} உள்ளது`
+        : `₹${discountedSubtotal} in basket`;
+      document.getElementById('heroGoalText').textContent = state.lang === 'ta'
+        ? 'இலக்கு: ₹499'
+        : 'Goal: ₹499';
+
+      document.getElementById('heroFreeDeliveryTitle').textContent =
+        remaining === 0 && subtotal > 0
+          ? (state.lang === 'ta' ? '🎉 இலவச விரைவு டெலிவரி கிடைத்துவிட்டது!' : '🎉 Unlocked FREE Express Delivery!')
+          : (state.lang === 'ta' ? `இலவச டெலிவரிக்கு இன்னும் ₹${remaining} சேர்க்கவும்` : `Add ₹${remaining} for FREE Express Delivery`);
+
+      document.getElementById('drawerDeliveryProgress').style.width = `${pct}%`;
+      document.getElementById('drawerDeliveryPercent').textContent = `${pct}%`;
+      document.getElementById('drawerDeliveryMessage').textContent =
+        remaining === 0 && subtotal > 0
+          ? (state.lang === 'ta' ? '🎉 உங்களுக்கு இலவச 25-நிமிட டெலிவரி கிடைத்துள்ளது!' : '🎉 Yay! You unlocked FREE 25-min delivery')
+          : (state.lang === 'ta' ? `இலவச டெலிவரிக்கு இன்னும் ₹${remaining} சேர்க்கவும்` : `Add ₹${remaining} more for FREE delivery`);
+
+      const emptyState = document.getElementById('emptyCartState');
+      const itemsList = document.getElementById('cartItemsList');
+      const extrasSection = document.getElementById('cartExtrasSection');
+      const drawerFooter = document.getElementById('drawerFooter');
+
+      if (state.cart.length === 0) {
+        emptyState.classList.remove('hidden');
+        itemsList.innerHTML = '';
+        extrasSection.classList.add('hidden');
+        drawerFooter.classList.add('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      extrasSection.classList.remove('hidden');
+      if (state.drawerStep === 'cart') {
+        drawerFooter.classList.remove('hidden');
+      }
+
+      itemsList.innerHTML = state.cart.map(entry => {
+        const product = PRODUCTS.find(p => p.id === entry.productId);
+        const variant = product.variants[entry.variantIndex];
+        const lineTotal = variant.price * entry.qty;
+        const pName = getProductName(product);
+
+        return `
+          <div class="p-3 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 flex items-center gap-3">
+            <img
+              src="${product.image}"
+              alt="${pName}"
+              onerror="handleImageFallback(this, '${product.name.replace(/'/g, '')}')"
+              class="w-14 h-14 rounded-xl object-cover shrink-0 bg-stone-100 dark:bg-stone-800"
+            />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-bold text-xs text-stone-900 dark:text-white truncate">${pName}</h4>
+                <button
+                  type="button"
+                  onclick="removeCartItem('${entry.key}')"
+                  aria-label="Remove ${pName}"
+                  class="text-stone-400 hover:text-rose-500 text-xs p-0.5"
+                >&times;</button>
+              </div>
+              <div class="text-[11px] text-stone-500 dark:text-stone-400">${translateVariantLabel(variant.label)} &bull; ₹${variant.price} ${t('eachWord')}</div>
+              <div class="flex items-center justify-between mt-2">
+                <div class="inline-flex items-center bg-stone-100 dark:bg-stone-800 rounded-xl text-xs font-bold">
+                  <button type="button" onclick="updateCartQty('${entry.key}', -1)" class="w-7 h-7 flex items-center justify-center hover:bg-stone-200 dark:hover:bg-stone-700 rounded-l-xl">&minus;</button>
+                  <span class="px-2 text-stone-900 dark:text-white">${entry.qty}</span>
+                  <button type="button" onclick="updateCartQty('${entry.key}', 1)" class="w-7 h-7 flex items-center justify-center hover:bg-stone-200 dark:hover:bg-stone-700 rounded-r-xl">+</button>
+                </div>
+                <span class="font-display font-extrabold text-sm text-stone-900 dark:text-white">₹${lineTotal}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('billSubtotal').textContent = `₹${subtotal}`;
+      const discountRow = document.getElementById('billDiscountRow');
+      if (discount > 0) {
+        discountRow.classList.remove('hidden');
+        document.getElementById('billDiscount').textContent = `-₹${discount}`;
+      } else {
+        discountRow.classList.add('hidden');
+      }
+      document.getElementById('billDelivery').textContent = deliveryFee === 0 ? t('freeWord') : `₹${deliveryFee}`;
+      document.getElementById('billGrandTotal').textContent = `₹${grandTotal}`;
+      document.getElementById('drawerFooterTotal').textContent = `₹${grandTotal}`;
+      document.getElementById('checkoutSubmitAmount').textContent = `₹${grandTotal}`;
+    }
+
+    function openCartDrawer() {
+      switchDrawerStep('cart');
+      document.getElementById('cartDrawerBackdrop').classList.remove('hidden');
+      document.getElementById('cartDrawer').classList.remove('translate-x-full');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cartDrawerBackdrop').classList.add('hidden');
+      document.getElementById('cartDrawer').classList.add('translate-x-full');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    document.getElementById('openCartBtn').addEventListener('click', openCartDrawer);
+
+    function switchDrawerStep(step) {
+      state.drawerStep = step;
+      const cartView = document.getElementById('drawerCartView');
+      const checkoutView = document.getElementById('drawerCheckoutView');
+      const receiptView = document.getElementById('drawerReceiptView');
+      const drawerFooter = document.getElementById('drawerFooter');
+      const backBtn = document.getElementById('backToCartBtn');
+      const title = document.getElementById('drawerTitle');
+      const deliveryBanner = document.getElementById('drawerDeliveryBanner');
+
+      cartView.classList.add('hidden');
+      checkoutView.classList.add('hidden');
+      receiptView.classList.add('hidden');
+      drawerFooter.classList.add('hidden');
+      backBtn.classList.add('hidden');
+      deliveryBanner.classList.remove('hidden');
+
+      if (step === 'cart') {
+        title.textContent = t('drawerTitleCart');
+        cartView.classList.remove('hidden');
+        if (state.cart.length > 0) drawerFooter.classList.remove('hidden');
+      } else if (step === 'checkout') {
+        title.textContent = t('drawerTitleCheckout');
+        checkoutView.classList.remove('hidden');
+        backBtn.classList.remove('hidden');
+      } else if (step === 'receipt') {
+        title.textContent = t('drawerTitleReceipt');
+        receiptView.classList.remove('hidden');
+        deliveryBanner.classList.add('hidden');
+      }
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const payment = document.querySelector('input[name="paymentMethod"]:checked').value;
+      const substitutionEl = document.getElementById('substitutionSelect');
+      const substitutionText = substitutionEl.options[substitutionEl.selectedIndex].text;
+      const { itemCount, grandTotal } = getCartTotals();
+
+      const randomOrderNum = Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('receiptOrderId').textContent = `#SRB-${randomOrderNum}`;
+
+      const isTa = state.lang === 'ta';
+      document.getElementById('receiptDetailsBox').innerHTML = `
+        <div class="flex justify-between"><span class="text-stone-400">${isTa ? 'வாடிக்கையாளர்:' : 'Customer:'}</span><strong class="text-stone-900 dark:text-white">${name}</strong></div>
+        <div class="flex justify-between"><span class="text-stone-400">${isTa ? 'கைபேசி:' : 'Phone:'}</span><span>${phone}</span></div>
+        <div class="flex justify-between"><span class="text-stone-400">${isTa ? 'பொருட்கள்:' : 'Items Packed:'}</span><span>${itemCount} ${isTa ? 'பொருட்கள்' : 'items'}</span></div>
+        <div class="flex justify-between"><span class="text-stone-400">${isTa ? 'கட்டண முறை:' : 'Payment:'}</span><span>${payment}</span></div>
+        <div class="flex justify-between"><span class="text-stone-400">${isTa ? 'மாற்று விருப்பம்:' : 'Substitution:'}</span><span class="truncate max-w-[180px]">${substitutionText}</span></div>
+        <div class="pt-1 text-stone-500 dark:text-stone-400"><strong class="text-stone-700 dark:text-stone-200">${isTa ? 'டெலிவரி முகவரி:' : 'Delivering to:'}</strong> ${address}</div>
+        <div class="border-t border-stone-200 dark:border-stone-800 pt-2 mt-2 flex justify-between text-sm font-extrabold text-forest-700 dark:text-emerald-400">
+          <span>${isTa ? 'மொத்தத் தொகை' : 'Amount Paid / Payable'}</span>
+          <span>₹${grandTotal}</span>
+        </div>
+      `;
+
+      clearInterval(state.countdownInterval);
+      let secondsLeft = 25 * 60 - 1;
+      const timerEl = document.getElementById('receiptCountdown');
+      state.countdownInterval = setInterval(() => {
+        if (secondsLeft <= 0) {
+          clearInterval(state.countdownInterval);
+          timerEl.textContent = isTa ? 'உங்கள் வீட்டு வாசலில் வந்துவிட்டது!' : 'Arriving at your door!';
+          return;
+        }
+        const mins = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+        const secs = String(secondsLeft % 60).padStart(2, '0');
+        timerEl.textContent = isTa ? `${mins}:${secs} நிமிடங்கள்` : `${mins}:${secs} mins`;
+        secondsLeft -= 1;
+      }, 1000);
+
+      state.cart = [];
+      state.promoApplied = false;
+      persistCart();
+      updateAllUI();
+      switchDrawerStep('receipt');
+    }
+
+    function finishAndResetAfterOrder() {
+      closeCartDrawer();
+      setTimeout(() => switchDrawerStep('cart'), 320);
+    }
+
+    function updateAllUI() {
+      renderQuickEssentials();
+      renderCatalog();
+      renderCartDrawer();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage(state.lang);
+    });
+  </script>
+</body>
+</html>
